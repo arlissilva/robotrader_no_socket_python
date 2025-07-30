@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ia_trader
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./web_interface/backend
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python database/atualizar_tabelas.py && uvicorn main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./web_interface/frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+volumes:
+  pgdata:
+
+
+
+
+
+
+
+
+
+
+# version: '3.8'
+
+# services:
+#   postgres:
+#     image: postgres:15
+#     environment:
+#       POSTGRES_DB: ia_trader
+#       POSTGRES_USER: user
+#       POSTGRES_PASSWORD: pass
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - pgdata:/var/lib/postgresql/data
+
+#   backend:
+#     build: ./web_interface/backend
+#     ports:
+#       - "8000:8000"
+#     depends_on:
+#       - postgres
+
+#   frontend:
+#     build: ./web_interface/frontend
+#     ports:
+#       - "5173:5173"
+#     depends_on:
+#       - backend
+
+# volumes:
+#   pgdata:

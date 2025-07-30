@@ -1,0 +1,103 @@
+.react-calendar {
+  background: #1e1e1e;
+  color: white;
+  border: none;
+}
+
+.react-calendar__navigation {
+  color: white;
+}
+
+.react-calendar__navigation button {
+  color: white;
+  background-color: transparent;
+  border: none;
+}
+
+.react-calendar__tile abbr {
+  color: white;
+}
+
+.react-calendar__tile.lucro {
+  background: #093;
+  color: white;
+}
+
+.react-calendar__tile.prejuizo {
+  background: #a00;
+  color: white;
+}
+
+/* Painel.css */
+.painel-container {
+  padding: 20px;
+}
+
+.resumo-saldo {
+  color: lightgreen;
+}
+
+.resumo-pnl {
+  color: salmon;
+}
+
+.calendario-tabela {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.calendario-box {
+  flex: 0 0 320px;
+}
+
+.tabela-box {
+  flex: 1;
+  overflow-x: auto;
+}
+
+.ordens-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.ordens-table th,
+.ordens-table td {
+  border: 1px solid #888;
+  padding: 8px;
+  text-align: left;
+}
+
+.ordens-table th {
+  background-color: #222;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.ordens-table tr:hover {
+  background-color: #333;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 4px;
+}
+
+@media (max-width: 768px) {
+  .calendario-tabela {
+    flex-direction: column;
+  }
+
+  .tabela-box {
+    width: 100%;
+  }
+}
+
