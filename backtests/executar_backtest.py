@@ -12,8 +12,8 @@ from robot_trader.ia.lightgbm_model import prever_sinal
 from web_interface.backend.database.db import conectar
 
 ATIVO = "WINQ25"
-STOP_LOSS = 100    # R$ máximo de perda
-TAKE_PROFIT = 300    # R$ mínimo de ganho
+STOP_LOSS = 30   # R$ máximo de perda
+TAKE_PROFIT = 10    # R$ mínimo de ganho
 
 def carregar_candles_do_banco(ativo):
     conn = conectar()

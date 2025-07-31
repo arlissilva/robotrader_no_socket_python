@@ -23,6 +23,7 @@ const Layout = ({ children }) => {
           <Link to="/painel" style={linkStyle}>Painel</Link>
           <Link to="/ativos" style={linkStyle}>Ativos</Link>
           <Link to="/parametros" style={linkStyle}>Parâmetros</Link>
+          <Link to="/robos" style={linkStyle}>Robos</Link>
           <button onClick={logout} style={buttonStyle}>Sair</button>
         </nav>
       </header>

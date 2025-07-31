@@ -6,6 +6,7 @@ class Ordem(BaseModel):
     tipo: str
     preco: float
     timestamp: str
+    nome_robo: str = "default"
 
 class AtivoConfig(BaseModel):
     simbolos: List[str]

@@ -11,6 +11,7 @@ function Painel() {
   const [filtroData, setFiltroData] = useState("");
   const [filtroAtivo, setFiltroAtivo] = useState("");
   const [filtroTipo, setFiltroTipo] = useState("");
+  const [filtroRobo, setFiltroRobo] = useState("");
 
   const [pagina, setPagina] = useState(1);
   const porPagina = 10;
@@ -37,6 +38,7 @@ function Painel() {
     .filter((o) => (filtroData ? o.timestamp.startsWith(filtroData) : true))
     .filter((o) => (filtroAtivo ? o.ativo.toLowerCase().includes(filtroAtivo.toLowerCase()) : true))
     .filter((o) => (filtroTipo ? o.tipo.toLowerCase() === filtroTipo.toLowerCase() : true))
+    .filter((o) => (filtroRobo ? (o.nome_robo || "default").toLowerCase().includes(filtroRobo.toLowerCase()) : true))
     .sort((a, b) => {
       const valA = a[ordenarPor];
       const valB = b[ordenarPor];
@@ -96,12 +98,25 @@ function Painel() {
                 <option value="venda">Venda</option>
               </select>
             </div>
+            <div>
+              <label>🤖 Robô: </label>
+              <input
+                type="text"
+                value={filtroRobo}
+                onChange={e => {
+                  setFiltroRobo(e.target.value);
+                  setPagina(1);
+                }}
+                placeholder="Nome do robô"
+              />
+            </div>
           </div>
 
           <table className="ordens-table">
             <thead>
               <tr>
                 <th>⏰ Data/Hora</th>
+                <th>🤖 Robô</th>
                 <th onClick={() => handleOrdenar("ativo")} style={{ cursor: "pointer" }}>
                   📦 Ativo {ordenarPor === "ativo" ? (ordemCrescente ? "⬆️" : "⬇️") : ""}
                 </th>
@@ -115,6 +130,7 @@ function Painel() {
               {ordensPaginadas.map((o, i) => (
                 <tr key={i}>
                   <td>{new Date(o.timestamp).toLocaleString("pt-BR")}</td>
+                  <td>{o.nome_robo || "default"}</td>
                   <td>{o.ativo}</td>
                   <td>{o.tipo.toUpperCase()}</td>
                   <td>R$ {o.preco.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
@@ -191,26 +207,25 @@ export default Painel;
 //     .slice((pagina - 1) * porPagina, pagina * porPagina);
 
 //   return (
-//     <div style={{ padding: 20 }}>
+//     <div className="painel-container">
 //       <h2>📊 Painel</h2>
 //       <p>💰 Saldo: <strong>R$ {saldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong></p>
 //       <p style={{ color: pnl >= 0 ? "lightgreen" : "salmon" }}>
 //         📈 PnL do dia: <strong>R$ {pnl.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong>
 //       </p>
 
-//       {/* Calendário + Tabela lado a lado */}
-//       <div style={{ display: "flex", gap: 30 }}>
-//         <div style={{ flex: "0 0 320px" }}>
+//       <div className="calendario-tabela">
+//         <div className="calendario-box">
 //           <CalendarioPnL onSelectDate={(data) => {
 //             setFiltroData(data);
 //             setPagina(1);
 //           }} />
 //         </div>
 
-//         <div style={{ flex: 1 }}>
+//         <div className="tabela-box">
 //           <h3>📃 Ordens</h3>
 
-//           <div style={{ display: "flex", gap: 20, marginBottom: 10 }}>
+//           <div className="filtros">
 //             <div>
 //               <label>🏷️ Ativo: </label>
 //               <input
@@ -238,7 +253,7 @@ export default Painel;
 //             </div>
 //           </div>
 
-//           <table border="1" cellPadding={8} cellSpacing={0} style={{ width: "100%", marginBottom: 10 }}>
+//           <table className="ordens-table">
 //             <thead>
 //               <tr>
 //                 <th>⏰ Data/Hora</th>
