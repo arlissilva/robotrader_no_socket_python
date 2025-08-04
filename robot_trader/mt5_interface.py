@@ -9,7 +9,7 @@ def inicializar_mt5():
     if not mt5.initialize():
         raise Exception(f"❌ Erro ao iniciar MT5: {mt5.last_error()}")
     else:
-        print("✅ MT5 inicializado com sucesso.")
+        print("✅ MT5 inicializado.")
 
 def obter_preco_atual(ativo=ATIVO):
     if not mt5.initialize():

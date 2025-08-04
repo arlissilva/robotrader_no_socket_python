@@ -255,7 +255,7 @@ def executar_robo():
             print(f"🔄 Falha ao inicializar MT5, tentando novamente em 5s... [ROBO: {NOME_ROBO}]")
             time.sleep(5)
             continue
-        print(f"✅ MT5 inicializado com sucesso. [ROBO: {NOME_ROBO}]")
+        #print(f"✅ MT5 inicializado com sucesso. [ROBO: {NOME_ROBO}]")
 
         print(f"\n⏰ {datetime.now().strftime('%H:%M:%S')} - Analisando ativo {ativo}... [ROBO: {NOME_ROBO}]")
 
